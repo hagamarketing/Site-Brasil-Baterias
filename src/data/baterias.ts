@@ -7,8 +7,6 @@ export const PRECOS: Record<string, number> = {
   M60AD: 450,
   M60GE: 450,
   M60GX: 450,
-  MF60AD: 840,
-  MF50ED: 740,
   Z60D: 370,
   MF72LD: 900,
   M100QD: 1050,

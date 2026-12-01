@@ -157,11 +157,11 @@ export const servicos: Pagina[] = [
         t: 'tabela',
         colunas: ['Bateria', 'Onde costuma ir', 'Preço à base de troca'],
         linhas: [
-          ['Moura EFB 50 Ah (MF50ED)', 'Polo, Nivus e T-Cross 1.0 com start-stop', 'Consulte pelo WhatsApp'],
+          ['Moura EFB 50 Ah (MF50ED)', 'Polo, Nivus e T-Cross 1.0 com start-stop', 'Chame no WhatsApp'],
           [
             'Moura EFB 60 Ah (MF60AD)',
             'Argo, Strada 1.0 e 1.3 (2020 em diante), Mobi (2021 a 2024), Kwid (2023 em diante), T-Cross 1.4',
-            'Consulte pelo WhatsApp',
+            'Chame no WhatsApp',
           ],
           ['Moura EFB 72 Ah (MF72LD)', 'Toro flex, Renegade, Compass e Creta 2.0 com start-stop', 'R$ 900,00'],
         ],
@@ -286,7 +286,6 @@ export const servicos: Pagina[] = [
         colunas: ['Bateria', 'Garantia', 'Preço à base de troca'],
         linhas: [
           ['Zetta 60 Ah', '18 meses', 'R$ 370,00'],
-          ['Zetta 70 Ah e modelos para utilitário e caminhão', 'Conforme o modelo', 'Consulte pelo WhatsApp'],
         ],
       },
       {
@@ -614,6 +613,34 @@ const dados: DadosVeiculo[] = [
       },
     ],
   },
+  {
+    slug: 'hb20',
+    nome: 'Hyundai HB20',
+    title: 'Bateria para HB20 em Marília | HB20 e HB20S, 1.0 e 1.6',
+    description:
+      'Bateria para Hyundai HB20 e HB20S de 2012 a 2026: Moura 50 e 60 Ah conforme o motor e o ano. Instalação grátis em Marília em até 50 minutos.',
+    h1: 'Bateria para Hyundai HB20 em Marília',
+    casar: { marca: '^HYUNDAI$', modelo: '^HB20' },
+    tabela: [
+      ['HB20 e HB20S 1.0', '2012 a 2019', 'Moura 50 Ah (M50ED)'],
+      ['HB20 e HB20S 1.0 (exceto edição Copa do Mundo Qatar e 1.0 Turbo)', '2020 a 2026', 'Moura 60 Ah (M60AD)'],
+      ['Edição Copa do Mundo Qatar', '2022 e 2023', 'Moura 50 Ah (M50ED)'],
+      ['HB20 e HB20S 1.6', '2012 a 2015', 'Moura 60 Ah (M60GX)'],
+      ['HB20 e HB20S 1.6', '2016 a 2026', 'Moura 60 Ah (M60AD)'],
+    ],
+    texto:
+      'No HB20, o motor e o ano mudam a bateria. O 1.0 até 2019 usa a Moura 50 Ah. De 2020 em diante, a indicação passa para a de 60 Ah. A edição Copa do Mundo Qatar, de 2022 e 2023, é a exceção: volta à de 50 Ah. Já o 1.6 usa bateria de 60 Ah, mas o modelo muda a partir de 2016.',
+    faq: [
+      {
+        p: 'Qual bateria vai no HB20 1.0?',
+        r: 'Até 2019, a Moura 50 Ah (M50ED). De 2020 em diante, a Moura 60 Ah (M60AD). A edição Copa do Mundo Qatar, de 2022 e 2023, usa a de 50 Ah.',
+      },
+      {
+        p: 'O HB20 1.0 Turbo usa a mesma bateria?',
+        r: 'O 1.0 Turbo não consta na tabela de aplicação que usamos. Mande o ano pelo WhatsApp que confirmamos a bateria antes da entrega.',
+      },
+    ],
+  },
 ];
 
 /** Quais páginas de serviço combinam com cada veículo, a partir do que a tabela traz. */
@@ -655,7 +682,7 @@ export const indice: Pagina = {
   nome: 'Bateria para o seu carro em Marília',
   title: 'Bateria para Carro em Marília | Modelo Certo por Veículo | A Brasil Baterias',
   description:
-    'Veja qual bateria vai no seu carro: Onix, Strada, Gol, Polo, Argo, Kwid, Mobi, Toro, Corolla e Renegade. Instalação grátis em Marília em até 50 minutos.',
+    'Veja qual bateria vai no seu carro: Onix, Strada, Gol, Polo, Argo, Kwid, Mobi, Toro, Corolla, Renegade e HB20. Instalação grátis em Marília em até 50 minutos.',
   h1: 'Bateria para o seu carro em Marília',
   rotulo: 'Bateria para o seu carro',
   lead: 'Escolha o seu carro para ver a bateria indicada por ano e versão, conforme a tabela de aplicação da Moura. Não achou o seu? Use o buscador da página inicial, que tem mais de 900 veículos.',
