@@ -5,7 +5,7 @@ export const site = {
   url: 'https://abrasilbaterias.com',
   titulo: 'Brasil Baterias | Loja de Baterias Automotivas em Marília',
   descricao:
-    'Encontre a bateria certa para seu carro e faça o pedido pelo WhatsApp. Entrega e instalação grátis em Marília.',
+    'Loja de baterias para carro em Marília desde 1980. Informe seu veículo, veja a bateria certa e receba instalada em até 50 minutos. Pague só na entrega.',
   cidade: 'Marília',
   estado: 'SP',
   fundacao: 1980,
