@@ -1,6 +1,5 @@
 ---
 import Button from '@/components/ui/Button.astro';
-import Icon from '@/components/ui/Icon.astro';
 import { sobre } from '@/data/conteudo';
 import { linkWhatsApp } from '@/data/site';
 
@@ -32,15 +31,8 @@ const palavras = sobre.titulo.split(' ').map((texto) => ({ texto, destaque: dest
 
   <div class="container-site">
     <div class="max-w-3xl">
-      <p
-        class="hero-in border-accent/40 bg-accent/10 text-accent mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
-        style="--d:0s"
-      >
-        <Icon name="star" size={16} />
-        {sobre.selo}
-      </p>
-      <p class="eyebrow hero-in block" style="--d:.05s">{sobre.rotulo}</p>
-      <h2 data-split class="hero-title mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
+      <p class="eyebrow hero-in" style="--d:.05s">{sobre.rotulo}</p>
+      <h1 data-split class="hero-title mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
         {
           palavras.map((p, i) => (
             <>
@@ -49,7 +41,7 @@ const palavras = sobre.titulo.split(' ').map((texto) => ({ texto, destaque: dest
             </>
           ))
         }
-      </h2>
+      </h1>
       <p class="hero-in mt-7 max-w-xl text-lg leading-relaxed text-[#d4daf5] sm:text-xl" style="--d:.5s">{sobre.texto}</p>
       <div class="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style="--d:.65s">
         <Button href={linkWhatsApp()} variant="whatsapp" size="lg" icon="whatsapp" magnetic waOrigem="sobre-nos">

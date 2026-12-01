@@ -1,11 +1,10 @@
 import { site } from './site';
 
 export const sobre = {
-  selo: 'A Melhor Loja de Baterias de Carro desde 1980',
   rotulo: 'Sobre nós',
-  titulo: 'Com muito orgulho, há 46 anos no mesmo lugar',
-  destaque: ['46', 'anos'],
-  texto: 'Proporcionando o melhor atendimento, com transparência e honestidade!',
+  titulo: 'A Melhor Loja de Baterias de Carro desde 1980',
+  destaque: ['desde', '1980'],
+  texto: 'Com muito orgulho, há 46 anos no mesmo lugar. Proporcionando o melhor atendimento, com transparência e honestidade!',
 };
 
 export const pedidoCopy = {
