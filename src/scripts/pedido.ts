@@ -128,7 +128,7 @@ export function initPedido() {
       return '<label class="bat"><input type="radio" name="bat" value="' + esc(o.code) + '"' + (o.code === st.bat ? ' checked' : '') + '>' +
         '<img class="bat-img" src="/imagens/' + (z ? 'zetta' : /^MF72/.test(o.code) ? 'moura-efb' : 'moura') + '.webp" width="96" height="74" loading="lazy" decoding="async" alt="Bateria ' + marcaBat(o.code) + ' ' + esc(o.code) + '">' +
         '<div style="min-width:0"><div class="bat-head"><h3>' + marcaBat(o.code) + ' ' + esc(o.code) + '</h3><span class="tag' + (o.main ? '' : ' alt') + '">' + (o.main ? 'Indicada' : 'Opção econômica') + '</span></div>' +
-        specs + '<p class="price">' + (p ? brl(p) + ' <small>à base de troca</small>' : '<small>Preço confirmado pelo WhatsApp</small>') + '</p></div></label>';
+        specs + '<p class="price">' + (p ? brl(p) + ' <small>à base de troca</small>' : '<small>Preço confirmado pelo WhatsApp</small> <a class="linkbtn" href="https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent('Olá, vim pelo site e gostaria de saber o valor da bateria ' + marcaBat(o.code) + ' ' + o.code + ' para o ' + st.veh[1] + ' ' + st.veh[2] + ' (' + anos(st.veh) + ').') + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>') + '</p></div></label>';
     }).join('');
 
     var lojaOnly = !!(v[8] & 2);
