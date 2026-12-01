@@ -33,10 +33,8 @@ export function schemaDaPagina(p: Pagina): object[] {
       url,
       image: `${site.url}/imagens/moura.webp`,
       category: 'Bateria automotiva',
-      brand: [
-        { '@type': 'Brand', name: 'Moura' },
-        { '@type': 'Brand', name: 'Zetta' },
-      ],
+      // O Google aceita uma marca só por produto. A Zetta é fabricada pela Moura.
+      brand: { '@type': 'Brand', name: 'Moura' },
     };
     // Preço só entra quando está escrito no texto da página
     if (p.preco) {
