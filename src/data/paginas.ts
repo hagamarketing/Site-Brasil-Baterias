@@ -269,9 +269,9 @@ export const servicos: Pagina[] = [
     slug: 'bateria-zetta-marilia',
     caminho: URL_SERVICOS.zetta,
     nome: 'Bateria Zetta em Marília',
-    title: 'Bateria Zetta em Marília a partir de R$ 370',
+    title: 'Bateria Zetta em Marília a partir de R$ 350',
     description:
-      'Bateria Zetta 60 Ah por R$ 370 à base de troca, com 18 meses de garantia. Fabricação Moura, entrega e instalação grátis em Marília em até 50 minutos.',
+      'Bateria Zetta 60 Ah por R$ 350 à base de troca, com 18 meses de garantia. Fabricação Moura, entrega e instalação grátis em Marília em até 50 minutos.',
     h1: 'Bateria Zetta em Marília: preço baixo com fabricação Moura',
     rotulo: 'Marca',
     whatsapp: 'Olá, vim pela página da bateria Zetta e tenho interesse na Zetta 60 Ah.',
@@ -285,7 +285,7 @@ export const servicos: Pagina[] = [
         t: 'tabela',
         colunas: ['Bateria', 'Garantia', 'Preço à base de troca'],
         linhas: [
-          ['Zetta 60 Ah', '18 meses', 'R$ 370,00'],
+          ['Zetta 60 Ah', '18 meses', 'R$ 350,00'],
         ],
       },
       {
@@ -315,7 +315,7 @@ export const servicos: Pagina[] = [
       { p: 'A Zetta é boa?', r: 'É fabricada pela Moura, com 18 meses de garantia no modelo de 60 Ah.' },
       {
         p: 'Qual a diferença para a Moura?',
-        r: 'O preço e a garantia: a Zetta 60 Ah sai por R$ 370, e a Moura 60 Ah por R$ 450, com 24 meses.',
+        r: 'O preço e a garantia: a Zetta 60 Ah sai por R$ 350, e a Moura 60 Ah por R$ 450, com 24 meses.',
       },
       {
         p: 'A instalação também é grátis?',
@@ -380,7 +380,7 @@ const dados: DadosVeiculo[] = [
       'Bateria para Fiat Strada até 2019 e para a nova Strada 1.0, 1.3 e 1.4. Moura e Zetta com instalação grátis em Marília em até 50 minutos.',
     h1: 'Bateria para Fiat Strada em Marília',
     casar: { marca: '^FIAT$', modelo: '^STRADA\\b' },
-    preco: { valor: 370, descricao: 'Zetta 60 Ah (Z60D), à base de troca' },
+    preco: { valor: 350, descricao: 'Zetta 60 Ah (Z60D), à base de troca' },
     tabela: [
       ['Todas', '1998 a 2019', 'Moura 50 Ah (M50ED) ou Zetta 60 Ah (Z60D)'],
       ['1.0 e 1.3 flex', '2020 a 2025', 'Moura EFB 60 Ah (MF60AD)'],
@@ -396,25 +396,25 @@ const dados: DadosVeiculo[] = [
       },
       {
         p: 'Quanto custa a bateria da Strada antiga?',
-        r: 'A Zetta 60 Ah sai por R$ 370 à base de troca, com 18 meses de garantia.',
+        r: 'A Zetta 60 Ah sai por R$ 350 à base de troca, com 18 meses de garantia.',
       },
     ],
   },
   {
     slug: 'gol',
     nome: 'Volkswagen Gol',
-    title: 'Bateria para Gol em Marília a partir de R$ 370',
+    title: 'Bateria para Gol em Marília a partir de R$ 350',
     description:
-      'Bateria para VW Gol de 1980 a 2022: Moura ou Zetta 60 Ah a partir de R$ 370 à base de troca. Entrega e instalação grátis em Marília.',
+      'Bateria para VW Gol de 1980 a 2022: Moura ou Zetta 60 Ah a partir de R$ 350 à base de troca. Entrega e instalação grátis em Marília.',
     h1: 'Bateria para Gol em Marília',
     casar: { marca: 'VOLKSWAGEN', modelo: '^GOL\\b' },
-    preco: { valor: 370, descricao: 'Zetta 60 Ah (Z60D), à base de troca' },
+    preco: { valor: 350, descricao: 'Zetta 60 Ah (Z60D), à base de troca' },
     tabela: [
       ['Todas', '1980 a 2015', 'Moura 60 Ah (M60GD) ou Zetta 60 Ah (Z60D)'],
       ['Todas', '2016 a 2022', 'Moura 50 Ah (M50ED) ou Zetta 60 Ah (Z60D)'],
     ],
     texto:
-      'O Gol aceita Zetta em todas as gerações. É um dos carros em que dá para escolher pelo preço: a Zetta 60 Ah custa R$ 370, e a Moura, que tem garantia maior, sai um pouco mais cara. Para Gol com mais de 10 anos e uso diário na cidade, a Zetta costuma ser a escolha mais econômica.',
+      'O Gol aceita Zetta em todas as gerações. É um dos carros em que dá para escolher pelo preço: a Zetta 60 Ah custa R$ 350, e a Moura, que tem garantia maior, sai um pouco mais cara. Para Gol com mais de 10 anos e uso diário na cidade, a Zetta costuma ser a escolha mais econômica.',
     faq: [
       {
         p: 'Gol G5 ou G6 usa qual bateria?',
@@ -487,7 +487,7 @@ const dados: DadosVeiculo[] = [
       'Bateria para Renault Kwid: Moura ou Zetta até 2022 e Moura EFB a partir de 2023. Instalação grátis em Marília em até 50 minutos.',
     h1: 'Bateria para Renault Kwid em Marília',
     casar: { marca: '^RENAULT$', modelo: '^KWID\\b' },
-    preco: { valor: 370, descricao: 'Zetta 60 Ah (Z60D), à base de troca, para o Kwid até 2022' },
+    preco: { valor: 350, descricao: 'Zetta 60 Ah (Z60D), à base de troca, para o Kwid até 2022' },
     tabela: [
       ['Todas', '2017 a 2022', 'Moura 50 Ah (M50ED) ou Zetta 60 Ah (Z60D)'],
       ['Todas', '2023 a 2026', 'Moura EFB 60 Ah (MF60AD)'],
@@ -497,7 +497,7 @@ const dados: DadosVeiculo[] = [
     faq: [
       {
         p: 'Qual a bateria mais barata para o Kwid?',
-        r: 'Para o Kwid até 2022, a Zetta 60 Ah, por R$ 370 à base de troca.',
+        r: 'Para o Kwid até 2022, a Zetta 60 Ah, por R$ 350 à base de troca.',
       },
       {
         p: 'Kwid parado muito tempo descarrega a bateria?',
