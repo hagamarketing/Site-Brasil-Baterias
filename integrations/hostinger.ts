@@ -2,7 +2,7 @@
  * Integração para hospedagem na Hostinger (Apache/LiteSpeed).
  *
  * No fim do build grava:
- *  - dist/.htaccess: força HTTPS, www → sem www, páginas sem ".html", página 404,
+ *  - dist/.htaccess: força HTTPS, www → sem www, página 404,
  *    cabeçalhos de segurança, compressão e cache do HTML sempre revalidado;
  *  - dist/_astro/.htaccess: cache de 1 ano para os arquivos com hash no nome.
  */
@@ -30,12 +30,6 @@ RewriteRule ^ https://${dominio}%{REQUEST_URI} [R=301,L]
 # www.${dominio} → ${dominio}
 RewriteCond %{HTTP_HOST} ^www\\.${host}$ [NC]
 RewriteRule ^ https://${dominio}%{REQUEST_URI} [R=301,L]
-
-# Páginas sem ".html": /privacidade → privacidade.html
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>

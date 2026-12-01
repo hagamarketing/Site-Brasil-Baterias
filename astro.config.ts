@@ -6,8 +6,8 @@ import { hostinger } from './integrations/hostinger';
 export default defineConfig({
   site: 'https://abrasilbaterias.com',
   output: 'static',
-  trailingSlash: 'never',
-  build: { format: 'file', inlineStylesheets: 'always' },
+  trailingSlash: 'always',
+  build: { format: 'directory', inlineStylesheets: 'always' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   fonts: [
     {

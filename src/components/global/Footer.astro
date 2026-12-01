@@ -2,12 +2,13 @@
 import Logo from '@/components/ui/Logo.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { linkWhatsApp, site } from '@/data/site';
+import { servicos, veiculos } from '@/data/paginas';
 
 const ano = new Date().getFullYear();
 ---
 
 <footer class="border-line bg-brand-deep/60 relative border-t">
-  <div class="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+  <div class="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
     <div>
       <Logo />
       <p class="text-muted mt-5 max-w-xs text-sm leading-relaxed">
@@ -69,6 +70,35 @@ const ano = new Date().getFullYear();
         <li class="tabular-nums">{site.telefone}</li>
         <li><a href={`mailto:${site.email}`} class="hover:text-fg transition-colors">{site.email}</a></li>
         {site.horarios.map((h) => <li>{h.dia}: {h.horas}</li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg">Serviços</h3>
+      <ul class="text-muted mt-4 space-y-2 text-sm">
+        {
+          servicos.map((p) => (
+            <li>
+              <a href={p.caminho} class="hover:text-fg transition-colors">{p.nome}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg">Bateria para o seu carro</h3>
+      <ul class="text-muted mt-4 space-y-2 text-sm">
+        {
+          veiculos.map((p) => (
+            <li>
+              <a href={p.caminho} class="hover:text-fg transition-colors">Bateria para {p.nome.split(' ').slice(1).join(' ')}</a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/bateria-para/" class="text-accent hover:underline">Ver todos os veículos</a>
+        </li>
       </ul>
     </div>
   </div>

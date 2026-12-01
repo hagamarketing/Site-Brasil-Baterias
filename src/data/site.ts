@@ -33,8 +33,8 @@ export function linkWhatsApp(mensagem = 'Olá, vim pelo site e gostaria de falar
 }
 
 export const navegacao = [
-  { rotulo: 'Fazer pedido', href: '#pedido-secao' },
-  { rotulo: 'Mais vendidas', href: '#mais-vendidas' },
-  { rotulo: 'Como funciona', href: '#como-funciona' },
-  { rotulo: 'Dúvidas', href: '#duvidas' },
+  { rotulo: 'Fazer pedido', href: '/#pedido-secao' },
+  { rotulo: 'Mais vendidas', href: '/#mais-vendidas' },
+  { rotulo: 'Como funciona', href: '/#como-funciona' },
+  { rotulo: 'Dúvidas', href: '/#duvidas' },
 ] as const;

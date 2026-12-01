@@ -7,6 +7,7 @@
 import dados from '@/data/veiculos.json';
 import { PRECOS, brl } from '@/data/baterias';
 import { site } from '@/data/site';
+import { casamentos } from '@/data/paginas';
 
 let iniciado = false;
 
@@ -106,6 +107,11 @@ export function initPedido() {
     $('v-nome').textContent = v[1] + ' ' + v[2];
     $('v-anos').textContent = 'Ano ' + anos(v);
     var spec = D.b[v[5]] || [];
+    /* carro com página própria: link "Ver detalhes da bateria do [carro]" */
+    var pag = casamentos.filter(function(c){ return new RegExp(c.marca).test(v[1]) && new RegExp(c.modelo, 'i').test(v[2]); })[0];
+    var lk = $('ver-pagina');
+    if (pag){ lk.href = '/bateria-para/' + pag.slug + '/'; lk.textContent = 'Ver detalhes da bateria do ' + pag.nome.split(' ').slice(1).join(' '); lk.hidden = false; }
+    else { lk.hidden = true; }
     var avisos = '';
     if (v[8] & 2) avisos += '<div class="note"><b>Troca especial</b>A bateria deste veículo exige um processo especial de instalação. Por isso, a troca é feita na nossa loja.</div>';
     if (v[8] & 1) avisos += '<div class="note"><b>Veículo elétrico ou híbrido</b>Esta é a bateria auxiliar de 12 V, que alimenta os sistemas do carro. Não é a bateria de tração.</div>';
