@@ -12,7 +12,9 @@ interface Props {
 }
 
 const { title, description, image = '/imagens/logo.png', noindex = false, schema = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+// Com build.format 'file', o pathname vem como "/index.html" ou "/pagina.html": o endereço público não tem ".html"
+const caminho = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+const canonical = new URL(caminho.length > 1 ? caminho.replace(/\/$/, '') : '/', site.url).href;
 const ogImage = new URL(image, site.url).href;
 ---
 
