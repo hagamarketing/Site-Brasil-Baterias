@@ -4,7 +4,7 @@ export const sobre = {
   rotulo: 'Sobre nós',
   titulo: 'A Melhor Loja de Baterias de Carro desde 1980',
   destaque: ['desde', '1980'],
-  texto: 'Com muito orgulho, há 46 anos no mesmo lugar. Proporcionando o melhor atendimento, com transparência e honestidade!',
+  texto: 'O melhor atendimento, com transparência e honestidade!',
 };
 
 export const pedidoCopy = {
