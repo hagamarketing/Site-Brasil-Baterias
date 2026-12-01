@@ -13,6 +13,8 @@ export const site = {
   telefone: '(14) 3433-0722',
   telefoneLink: 'tel:+551434330722',
   email: 'abrasilbaterias@gmail.com',
+  instagram: 'https://www.instagram.com/abrasilbaterias/',
+  facebook: 'https://www.facebook.com/abrasilbateriasmarilia',
   endereco: {
     rua: 'Av. Pedro de Toledo, 1894',
     bairro: 'Palmital',
