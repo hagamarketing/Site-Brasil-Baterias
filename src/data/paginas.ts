@@ -163,7 +163,7 @@ export const servicos: Pagina[] = [
             'Argo, Strada 1.0 e 1.3 (2020 em diante), Mobi (2021 a 2024), Kwid (2023 em diante), T-Cross 1.4',
             'Chame no WhatsApp',
           ],
-          ['Moura EFB 72 Ah (MF72LD)', 'Toro flex, Renegade, Compass e Creta 2.0 com start-stop', 'R$ 900,00'],
+          ['Moura EFB 72 Ah (MF72LD)', 'Toro flex, Renegade, Compass e Creta 2.0 com start-stop', 'Chame no WhatsApp'],
         ],
       },
       {
@@ -228,7 +228,7 @@ export const servicos: Pagina[] = [
         colunas: ['Bateria', 'Garantia', 'Preço à base de troca'],
         linhas: [
           ['Moura 60 Ah', '24 meses', 'R$ 450,00'],
-          ['Moura 72 Ah EFB Start-Stop', '24 meses', 'R$ 900,00'],
+          ['Moura 72 Ah EFB Start-Stop', '24 meses', 'Chame no WhatsApp'],
           ['Demais modelos (40 a 180 Ah)', 'Conforme o modelo', 'Consulte pelo WhatsApp'],
         ],
       },
@@ -539,18 +539,17 @@ const dados: DadosVeiculo[] = [
       'Bateria para Fiat Toro flex e diesel: Moura EFB 72 Ah e Moura 75 Ah, com instalação grátis em Marília em até 50 minutos.',
     h1: 'Bateria para Fiat Toro em Marília',
     casar: { marca: '^FIAT$', modelo: '^TORO\\b' },
-    preco: { valor: 900, descricao: 'Moura EFB 72 Ah (MF72LD), à base de troca' },
     tabela: [
       ['Flex', '2015 a 2022', 'Moura EFB 72 Ah (MF72LD)'],
       ['Diesel', '2015 a 2022', 'Moura 75 Ah (M75LD)'],
       ['Todas', '2023 a 2026', 'Moura EFB 72 Ah (MF72LD)'],
     ],
     texto:
-      'Na Toro, o combustível decide a bateria até 2022. A flex usa a EFB de 72 Ah, e a diesel, a convencional de 75 Ah. Da linha 2023 em diante, todas usam a EFB de 72 Ah, que sai por R$ 900 à base de troca, com 24 meses de garantia.',
+      'Na Toro, o combustível decide a bateria até 2022. A flex usa a EFB de 72 Ah, e a diesel, a convencional de 75 Ah. Da linha 2023 em diante, todas usam a EFB de 72 Ah, com 24 meses de garantia. Chame no WhatsApp para saber o valor.',
     faq: [
       {
         p: 'Quanto custa a bateria da Toro?',
-        r: 'A Moura EFB 72 Ah custa R$ 900 à base de troca. Para a Toro diesel até 2022, consulte o valor da 75 Ah pelo WhatsApp.',
+        r: 'Chame no WhatsApp que passamos o valor da Moura EFB 72 Ah à base de troca. Para a Toro diesel até 2022, consulte também o valor da 75 Ah.',
       },
       {
         p: 'Posso usar a bateria da diesel na Toro flex?',
@@ -592,16 +591,15 @@ const dados: DadosVeiculo[] = [
     nome: 'Jeep Renegade',
     title: 'Bateria para Jeep Renegade em Marília | Start-Stop EFB 72 Ah',
     description:
-      'Bateria para Jeep Renegade com e sem start-stop: Moura EFB 72 Ah por R$ 900 e Moura 75 Ah. Instalação grátis em Marília em até 50 minutos.',
+      'Bateria para Jeep Renegade com e sem start-stop: Moura EFB 72 Ah e Moura 75 Ah. Instalação grátis em Marília em até 50 minutos.',
     h1: 'Bateria para Jeep Renegade em Marília',
     casar: { marca: '^JEEP$', modelo: '^RENEGADE\\b' },
-    preco: { valor: 900, descricao: 'Moura EFB 72 Ah (MF72LD), à base de troca' },
     tabela: [
       ['Com start-stop', '2015 a 2026', 'Moura EFB 72 Ah (MF72LD)'],
       ['Sem start-stop', '2016 a 2021', 'Moura 75 Ah (M75LD)'],
     ],
     texto:
-      'O Renegade com start-stop usa a EFB de 72 Ah. É uma bateria mais cara que a de carro popular, R$ 900 à base de troca, porque aguenta as religadas constantes do sistema. Os Renegade sem start-stop, de 2016 a 2021, usam a Moura 75 Ah convencional.',
+      'O Renegade com start-stop usa a EFB de 72 Ah. É uma bateria mais cara que a de carro popular, porque aguenta as religadas constantes do sistema. Chame no WhatsApp para saber o valor à base de troca. Os Renegade sem start-stop, de 2016 a 2021, usam a Moura 75 Ah convencional.',
     faq: [
       {
         p: 'O aviso de start-stop indisponível no Renegade é bateria?',
