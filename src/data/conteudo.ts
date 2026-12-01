@@ -2,7 +2,7 @@ import { site } from './site';
 
 export const sobre = {
   rotulo: 'Sobre nós',
-  titulo: 'A Melhor Loja de Baterias de Carro desde 1980',
+  titulo: 'A Melhor Loja de Baterias de Carro em Marília desde 1980',
   destaque: ['desde', '1980'],
   texto: 'O melhor atendimento, com transparência e honestidade!',
 };
