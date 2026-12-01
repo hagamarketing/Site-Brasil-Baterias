@@ -72,7 +72,7 @@ export const servicos: Pagina[] = [
     slug: 'troca-de-bateria-a-domicilio-marilia',
     caminho: URL_SERVICOS.domicilio,
     nome: 'Troca de bateria a domicílio em Marília',
-    title: 'Troca de Bateria a Domicílio em Marília em até 50 min | A Brasil Baterias',
+    title: 'Troca de Bateria a Domicílio em Marília em até 50 min',
     description:
       'Seu carro não liga? Levamos a bateria, testamos e instalamos onde você estiver em Marília, em até 50 minutos. Entrega grátis e pagamento na instalação.',
     h1: 'Troca de bateria a domicílio em Marília, em até 50 minutos',
@@ -136,7 +136,7 @@ export const servicos: Pagina[] = [
     slug: 'bateria-start-stop-marilia',
     caminho: URL_SERVICOS.startStop,
     nome: 'Bateria start-stop EFB em Marília',
-    title: 'Bateria Start-Stop EFB em Marília | Moura com Instalação Grátis',
+    title: 'Bateria Start-Stop EFB em Marília | Instalação Grátis',
     description:
       'Bateria EFB para carros com start-stop em Marília: Moura 50, 60 e 72 Ah com instalação grátis em até 50 minutos. Veja qual serve no seu carro.',
     h1: 'Bateria start-stop em Marília: a EFB certa para o seu carro',
@@ -211,7 +211,7 @@ export const servicos: Pagina[] = [
     slug: 'bateria-moura-marilia',
     caminho: URL_SERVICOS.moura,
     nome: 'Bateria Moura em Marília',
-    title: 'Bateria Moura em Marília | Revenda desde 1980 com Instalação Grátis',
+    title: 'Bateria Moura em Marília | Revenda desde 1980',
     description:
       'Baterias Moura para carro, caminhonete e caminhão em Marília, com 24 meses de garantia conforme o modelo. Entrega e instalação grátis em até 50 minutos.',
     h1: 'Bateria Moura em Marília, com entrega e instalação grátis',
@@ -269,7 +269,7 @@ export const servicos: Pagina[] = [
     slug: 'bateria-zetta-marilia',
     caminho: URL_SERVICOS.zetta,
     nome: 'Bateria Zetta em Marília',
-    title: 'Bateria Zetta em Marília a partir de R$ 370 | A Brasil Baterias',
+    title: 'Bateria Zetta em Marília a partir de R$ 370',
     description:
       'Bateria Zetta 60 Ah por R$ 370 à base de troca, com 18 meses de garantia. Fabricação Moura, entrega e instalação grátis em Marília em até 50 minutos.',
     h1: 'Bateria Zetta em Marília: preço baixo com fabricação Moura',
@@ -403,7 +403,7 @@ const dados: DadosVeiculo[] = [
   {
     slug: 'gol',
     nome: 'Volkswagen Gol',
-    title: 'Bateria para Gol em Marília a partir de R$ 370 | Moura e Zetta',
+    title: 'Bateria para Gol em Marília a partir de R$ 370',
     description:
       'Bateria para VW Gol de 1980 a 2022: Moura ou Zetta 60 Ah a partir de R$ 370 à base de troca. Entrega e instalação grátis em Marília.',
     h1: 'Bateria para Gol em Marília',
@@ -678,7 +678,7 @@ export const indice: Pagina = {
   slug: 'bateria-para',
   caminho: '/bateria-para/',
   nome: 'Bateria para o seu carro em Marília',
-  title: 'Bateria para Carro em Marília | Modelo Certo por Veículo | A Brasil Baterias',
+  title: 'Bateria para Carro em Marília | Modelo Certo por Veículo',
   description:
     'Veja qual bateria vai no seu carro: Onix, Strada, Gol, Polo, Argo, Kwid, Mobi, Toro, Corolla, Renegade e HB20. Instalação grátis em Marília em até 50 minutos.',
   h1: 'Bateria para o seu carro em Marília',
