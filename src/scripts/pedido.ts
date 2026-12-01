@@ -120,7 +120,7 @@ export function initPedido() {
         '<dl class="specs"><div><dt>Capacidade</dt><dd>' + spec[0] + ' Ah</dd></div><div><dt>Partida (CCA)</dt><dd>' + spec[1] + ' A</dd></div><div><dt>Tecnologia</dt><dd>' + esc(cap(spec[6]||'')) + '</dd></div><div><dt>Garantia</dt><dd>' + spec[7] + ' meses</dd></div><div><dt>Medidas (mm)</dt><dd>' + spec[2] + '×' + spec[3] + '×' + spec[4] + '</dd></div><div><dt>Peso</dt><dd>' + String(spec[5]).replace('.',',') + ' kg</dd></div></dl>'
         : '<dl class="specs"><div><dt>Capacidade</dt><dd>' + ahBat(o.code, spec) + ' Ah</dd></div><div><dt>Fabricante</dt><dd>Grupo Moura</dd></div><div><dt>Garantia</dt><dd>18 meses</dd></div></dl>';
       return '<label class="bat"><input type="radio" name="bat" value="' + esc(o.code) + '"' + (o.code === st.bat ? ' checked' : '') + '>' +
-        '<img class="bat-img" src="/imagens/' + (z ? 'zetta' : 'moura') + '.webp" width="96" height="74" loading="lazy" decoding="async" alt="Bateria ' + marcaBat(o.code) + ' ' + esc(o.code) + '">' +
+        '<img class="bat-img" src="/imagens/' + (z ? 'zetta' : /^MF72/.test(o.code) ? 'moura-efb' : 'moura') + '.webp" width="96" height="74" loading="lazy" decoding="async" alt="Bateria ' + marcaBat(o.code) + ' ' + esc(o.code) + '">' +
         '<div style="min-width:0"><div class="bat-head"><h3>' + marcaBat(o.code) + ' ' + esc(o.code) + '</h3><span class="tag' + (o.main ? '' : ' alt') + '">' + (o.main ? 'Indicada' : 'Opção econômica') + '</span></div>' +
         specs + '<p class="price">' + (p ? brl(p) + ' <small>à base de troca</small>' : '<small>Preço confirmado pelo WhatsApp</small>') + '</p></div></label>';
     }).join('');
