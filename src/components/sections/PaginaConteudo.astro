@@ -1,0 +1,181 @@
+---
+import Base from '@/layouts/Base.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { FRASE_CONVERSAO, veiculos, type Bloco, type Pagina } from '@/data/paginas';
+import { schemaDaPagina } from '@/data/schemas-paginas';
+import { linkWhatsApp, site } from '@/data/site';
+
+interface Props {
+  pagina: Pagina;
+}
+const { pagina } = Astro.props;
+
+const trilha =
+  pagina.tipo === 'veiculo'
+    ? [
+        { rotulo: 'Início', href: '/' },
+        { rotulo: 'Bateria para o seu carro', href: '/bateria-para/' },
+      ]
+    : [{ rotulo: 'Início', href: '/' }];
+---
+
+<Base title={pagina.title} description={pagina.description} jsonLd={schemaDaPagina(pagina)}>
+  <article class="relative pt-[calc(var(--header-h)+2.5rem)] pb-16 lg:pt-[calc(var(--header-h)+4rem)] lg:pb-24">
+    <div class="container-site">
+      <div class="mx-auto max-w-3xl">
+        <nav aria-label="Você está em" class="text-muted mb-8 text-sm">
+          <ol class="flex flex-wrap items-center gap-2">
+            {
+              trilha.map((t) => (
+                <li class="flex items-center gap-2">
+                  <a href={t.href} class="hover:text-fg underline-offset-4 hover:underline">{t.rotulo}</a>
+                  <span aria-hidden="true">›</span>
+                </li>
+              ))
+            }
+            <li aria-current="page" class="text-fg">{pagina.nome}</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">{pagina.rotulo}</p>
+        <h1 class="mt-5 text-[clamp(2rem,6.5vw,3.5rem)]">{pagina.h1}</h1>
+        {pagina.lead && <p class="text-muted mt-6 text-lg leading-relaxed">{pagina.lead}</p>}
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href={linkWhatsApp(pagina.whatsapp)} variant="whatsapp" size="lg" icon="whatsapp" waOrigem={`pagina-${pagina.slug}`}>
+            Falar no WhatsApp
+          </Button>
+          <Button href={site.telefoneLink} variant="ghost" size="lg" icon="phone">Ligar {site.telefone}</Button>
+        </div>
+
+        <div class="mt-12 space-y-6">
+          {
+            pagina.blocos.map((b: Bloco) =>
+              b.t === 'p' ? (
+                <p class="text-muted text-lg leading-relaxed">{b.texto}</p>
+              ) : b.t === 'h2' ? (
+                <h2 class="!mt-12 text-2xl sm:text-3xl">{b.texto}</h2>
+              ) : b.t === 'ul' ? (
+                <ul class="text-muted space-y-3 text-lg leading-relaxed">
+                  {b.itens.map((i) => (
+                    <li class="flex gap-3">
+                      <span class="bg-accent mt-3 size-2 shrink-0 rounded-full" aria-hidden="true" />
+                      <span>{i}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : b.t === 'ol' ? (
+                <ol class="text-muted space-y-4 text-lg leading-relaxed">
+                  {b.itens.map((i, n) => (
+                    <li class="flex gap-4">
+                      <span class="bg-accent font-display grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold text-[#141826]">{n + 1}</span>
+                      <span class="pt-0.5">{i}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <div class="card p-1 sm:p-2">
+                  <table class="w-full text-left text-sm sm:text-base max-sm:block">
+                    <thead class="max-sm:sr-only">
+                      <tr class="border-line border-b">
+                        {b.colunas.map((c) => (
+                          <th scope="col" class="text-muted px-4 py-3 text-xs font-bold tracking-wider uppercase">{c}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody class="max-sm:block">
+                      {b.linhas.map((l) => (
+                        <tr class="border-line border-b last:border-0 max-sm:block max-sm:px-3 max-sm:py-3">
+                          {l.map((c, n) => (
+                            <td
+                              data-rotulo={b.colunas[n]}
+                              class:list={[
+                                'px-4 py-3.5 align-top',
+                                n === 0 ? 'font-semibold' : '',
+                                "max-sm:block max-sm:px-1 max-sm:py-1.5 max-sm:before:text-muted max-sm:before:mb-0.5 max-sm:before:block max-sm:before:text-[0.7rem] max-sm:before:font-bold max-sm:before:tracking-wider max-sm:before:uppercase max-sm:before:content-[attr(data-rotulo)]",
+                              ]}
+                            >
+                              {c}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ),
+            )
+          }
+        </div>
+
+        {
+          pagina.tipo === 'indice' && (
+            <ul class="mt-12 grid gap-3 sm:grid-cols-2">
+              {veiculos.map((v) => (
+                <li>
+                  <a
+                    href={v.caminho}
+                    class="card hover:border-accent flex items-center justify-between gap-4 px-5 py-4 text-lg font-semibold transition-transform hover:-translate-y-0.5"
+                  >
+                    {v.nome}
+                    <Icon name="arrow" size={20} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        {
+          pagina.faq.length > 0 && (
+            <section class="mt-16" aria-labelledby="faq-pagina">
+              <h2 id="faq-pagina" class="text-2xl sm:text-3xl">Perguntas frequentes</h2>
+              <div class="divide-line border-line mt-6 divide-y border-y">
+                {pagina.faq.map((item) => (
+                  <details class="faq-item group" name="faq-pagina">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-semibold">
+                      {item.p}
+                      <span class="faq-icon border-line-strong group-open:bg-accent grid size-9 shrink-0 place-items-center rounded-full border group-open:text-[#141826]">
+                        <Icon name="plus" size={18} />
+                      </span>
+                    </summary>
+                    <p class="text-muted max-w-2xl pb-6 leading-relaxed">{item.r}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          pagina.links.length > 0 && (
+            <nav aria-label="Veja também" class="mt-14">
+              <h2 class="text-xl">Veja também</h2>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {pagina.links.map((l) => (
+                  <li>
+                    <a href={l.href} class="border-line-strong hover:bg-white/10 inline-block rounded-full border px-4 py-2 text-sm font-medium transition-colors">
+                      {l.rotulo.charAt(0).toUpperCase() + l.rotulo.slice(1)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+
+        <div class="card mt-16 p-6 sm:p-8">
+          <p class="font-display text-2xl font-bold sm:text-3xl">Peça a sua bateria agora</p>
+          <p class="text-muted mt-3 text-lg leading-relaxed">{FRASE_CONVERSAO}</p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a class="btn btn-zap btn-big sm:!w-auto sm:!px-10" href={linkWhatsApp(pagina.whatsapp)} target="_blank" rel="noopener" data-wa-origem={`pagina-${pagina.slug}-rodape`}>
+              Enviar pelo WhatsApp
+            </a>
+            <a class="btn btn-ghost !py-4" href="/#pedido-secao">Usar o buscador de veículos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

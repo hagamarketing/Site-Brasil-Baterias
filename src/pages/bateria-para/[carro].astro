@@ -1,0 +1,11 @@
+---
+import PaginaConteudo from '@/components/sections/PaginaConteudo.astro';
+import { veiculos } from '@/data/paginas';
+
+export function getStaticPaths() {
+  return veiculos.map((pagina) => ({ params: { carro: pagina.slug }, props: { pagina } }));
+}
+const { pagina } = Astro.props;
+---
+
+<PaginaConteudo pagina={pagina} />

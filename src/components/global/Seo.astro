@@ -9,12 +9,14 @@ interface Props {
   noindex?: boolean;
   /** Inclui os dados estruturados da loja (só na home). */
   schema?: boolean;
+  /** Dados estruturados extras da página (Service, Product...). */
+  jsonLd?: object[];
 }
 
-const { title, description, image = '/imagens/logo.png', noindex = false, schema = false } = Astro.props;
-// Com build.format 'file', o pathname vem como "/index.html" ou "/pagina.html": o endereço público não tem ".html"
-const caminho = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
-const canonical = new URL(caminho.length > 1 ? caminho.replace(/\/$/, '') : '/', site.url).href;
+const { title, description, image = '/imagens/logo.png', noindex = false, schema = false, jsonLd = [] } = Astro.props;
+// Endereço público sempre com barra no fim e sem "index.html" ("/", "/bateria-para/onix/")
+const caminho = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+const canonical = new URL(caminho, site.url).href;
 const ogImage = new URL(image, site.url).href;
 ---
 
@@ -36,3 +38,4 @@ const ogImage = new URL(image, site.url).href;
 <meta name="twitter:image" content={ogImage} />
 
 {schema && <script type="application/ld+json" set:html={JSON.stringify(lojaSchema)} />}
+{jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}

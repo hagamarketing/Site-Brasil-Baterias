@@ -14,6 +14,7 @@ interface Props {
   image?: string;
   noindex?: boolean;
   schema?: boolean;
+  jsonLd?: object[];
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   image,
   noindex,
   schema,
+  jsonLd,
 } = Astro.props;
 ---
 
@@ -38,7 +40,7 @@ const {
     </script>
     <Font cssVariable="--font-bricolage" preload />
     <Font cssVariable="--font-inter" preload />
-    <Seo {...{ title, description, image, noindex, schema }} />
+    <Seo {...{ title, description, image, noindex, schema, jsonLd }} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/imagens/logo.png" />
     <link rel="sitemap" href="/sitemap.xml" />
