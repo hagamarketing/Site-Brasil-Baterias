@@ -2,7 +2,7 @@
  * Tags de marketing: GA4 e Google Ads (conversão do botão de WhatsApp).
  * Carregadas depois que a página termina de abrir, para não pesar no carregamento.
  */
-import { GA4_ID, GADS_ID, GADS_LABEL_WHATSAPP } from './env';
+import { GA4_ID, GADS_ID, GADS_LABEL_WHATSAPP, OAIQ_PIXEL_ID } from './env';
 
 type Fn = (...args: unknown[]) => void;
 
@@ -10,14 +10,32 @@ declare global {
   interface Window {
     dataLayer: unknown[];
     gtag?: Fn;
+    oaiq?: Fn & { q: unknown[] };
   }
 }
 
 let loaded = false;
 
+/** Pixel de conversão da OpenAI (oaiq), mesmo código do snippet oficial, carregado sob demanda. */
+function carregarPixelOpenAI(): void {
+  if (!OAIQ_PIXEL_ID || window.oaiq) return;
+  const q = function (...args: unknown[]) {
+    q.q.push(args);
+  } as Fn & { q: unknown[] };
+  q.q = [];
+  window.oaiq = q;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
+  document.head.append(s);
+  q('init', { pixelId: OAIQ_PIXEL_ID, debug: true });
+}
+
 export function loadTags(): void {
   if (loaded) return;
   loaded = true;
+  carregarPixelOpenAI();
+
   const gtagId = GA4_ID || GADS_ID;
   if (!gtagId) return;
   window.dataLayer = window.dataLayer || [];

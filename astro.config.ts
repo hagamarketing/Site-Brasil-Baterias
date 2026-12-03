@@ -37,6 +37,12 @@ export default defineConfig({
     schema: {
       PUBLIC_GA4_ID: envField.string({ context: 'client', access: 'public', optional: true, default: 'G-HRMS08WHM4' }),
       PUBLIC_GADS_ID: envField.string({ context: 'client', access: 'public', optional: true, default: 'AW-815092858' }),
+      PUBLIC_OAIQ_PIXEL_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        default: 'CCyzmKbXuzh9rt6VipZ9Nr',
+      }),
       PUBLIC_GADS_LABEL_WHATSAPP: envField.string({
         context: 'client',
         access: 'public',
