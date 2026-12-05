@@ -98,6 +98,11 @@
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-ink) 22%, transparent);
 }
+.field label small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
 .field .err {
   color: var(--color-err);
   font-size: 0.82rem;
@@ -294,7 +299,7 @@
   font-size: 1.3rem;
 }
 .tag {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -319,7 +324,7 @@
   display: grid;
 }
 .specs dt {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -528,7 +533,7 @@
 }
 .final-sec .btn {
   padding: 0.8rem 0.5rem;
-  font-size: clamp(0.72rem, 3.4vw, 0.9rem);
+  font-size: clamp(0.75rem, 3.4vw, 0.9rem);
 }
 
 /* Carrossel das mais vendidas */
@@ -590,7 +595,7 @@
   position: absolute;
   top: 0.6rem;
   left: 0.6rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;

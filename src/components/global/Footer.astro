@@ -20,33 +20,33 @@ const ano = new Date().getFullYear();
           target="_blank"
           rel="noopener"
           data-wa-origem="rodape"
-          class="grid size-10 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
+          class="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
           aria-label="WhatsApp"><Icon name="whatsapp" /></a
         >
         <a
           href={site.instagram}
           target="_blank"
           rel="noopener"
-          class="grid size-10 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
+          class="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
           aria-label="Instagram"><Icon name="instagram" /></a
         >
         <a
           href={site.facebook}
           target="_blank"
           rel="noopener"
-          class="grid size-10 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
+          class="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
           aria-label="Facebook"><Icon name="facebook" /></a
         >
         <a
           href={`mailto:${site.email}`}
-          class="grid size-10 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
+          class="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
           aria-label="E-mail"><Icon name="mail" /></a
         >
         <a
           href={site.endereco.mapa}
           target="_blank"
           rel="noopener"
-          class="grid size-10 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
+          class="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-white/10"
           aria-label="Ver no mapa"><Icon name="pin" /></a
         >
       </div>
@@ -59,7 +59,7 @@ const ano = new Date().getFullYear();
         <p>{site.endereco.bairro}, {site.cidade} - {site.estado}</p>
         <p>CEP {site.endereco.cep}</p>
         <p class="pt-2">
-          <a href={site.endereco.mapa} target="_blank" rel="noopener" class="text-accent hover:underline">Ver no mapa</a>
+          <a href={site.endereco.mapa} target="_blank" rel="noopener" class="text-accent inline-block hover:underline max-sm:py-3">Ver no mapa</a>
         </p>
       </address>
     </div>
@@ -68,18 +68,18 @@ const ano = new Date().getFullYear();
       <h3 class="font-display text-lg">Atendimento</h3>
       <ul class="text-muted mt-4 space-y-1 text-sm">
         <li class="tabular-nums">{site.telefone}</li>
-        <li><a href={`mailto:${site.email}`} class="hover:text-fg transition-colors">{site.email}</a></li>
+        <li><a href={`mailto:${site.email}`} class="hover:text-fg inline-block transition-colors max-sm:py-3">{site.email}</a></li>
         {site.horarios.map((h) => <li>{h.dia}: {h.horas}</li>)}
       </ul>
     </div>
 
     <div>
       <h3 class="font-display text-lg">Serviços</h3>
-      <ul class="text-muted mt-4 space-y-2 text-sm">
+      <ul class="text-muted mt-4 space-y-0 text-sm sm:space-y-2">
         {
           servicos.map((p) => (
             <li>
-              <a href={p.caminho} class="hover:text-fg transition-colors">{p.nome}</a>
+              <a href={p.caminho} class="hover:text-fg inline-block transition-colors max-sm:py-3">{p.nome}</a>
             </li>
           ))
         }
@@ -88,16 +88,16 @@ const ano = new Date().getFullYear();
 
     <div>
       <h3 class="font-display text-lg">Bateria para o seu carro</h3>
-      <ul class="text-muted mt-4 space-y-2 text-sm">
+      <ul class="text-muted mt-4 space-y-0 text-sm sm:space-y-2">
         {
           veiculos.map((p) => (
             <li>
-              <a href={p.caminho} class="hover:text-fg transition-colors">Bateria para {p.nome.split(' ').slice(1).join(' ')}</a>
+              <a href={p.caminho} class="hover:text-fg inline-block transition-colors max-sm:py-3">Bateria para {p.nome.split(' ').slice(1).join(' ')}</a>
             </li>
           ))
         }
         <li>
-          <a href="/bateria-para/" class="text-accent hover:underline">Ver todos os veículos</a>
+          <a href="/bateria-para/" class="text-accent inline-block hover:underline max-sm:py-3">Ver todos os veículos</a>
         </li>
       </ul>
     </div>
