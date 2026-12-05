@@ -174,12 +174,12 @@ const palavras = pedidoCopy.titulo.split(' ').map((texto) => ({ texto, destaque:
   import { whenNear } from '@/scripts/near';
   import { onPageLoad } from '@/scripts/lifecycle';
 
-  // O catálogo de veículos (e o código do assistente) só é baixado quando o pedido se aproxima da tela
+  // O catálogo de veículos (e o código do assistente) só é baixado quando o pedido está a cerca de meia tela de distância
   onPageLoad(() => {
     const box = document.getElementById('pedido');
     if (!box) return;
     const iniciar = () => void import('@/scripts/pedido').then((m) => m.initPedido());
-    whenNear(box, iniciar, '1200px 0px');
+    whenNear(box, iniciar, '400px 0px');
     box.addEventListener('focusin', iniciar, { once: true });
     box.addEventListener('pointerdown', iniciar, { once: true });
   });
