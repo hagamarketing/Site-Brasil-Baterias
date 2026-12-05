@@ -29,6 +29,8 @@ function carregarPixelOpenAI(): void {
   s.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
   document.head.append(s);
   q('init', { pixelId: OAIQ_PIXEL_ID, debug: true });
+  // O init sozinho não envia evento: a visualização de página é enviada à parte
+  q('measure', 'page_viewed');
 }
 
 export function loadTags(): void {
@@ -56,6 +58,8 @@ export function loadTags(): void {
 /** Clique em qualquer link do WhatsApp: evento no GA4 e conversão do Google Ads. */
 export function trackWhatsApp(origem: string): void {
   window.gtag?.('event', 'whatsapp_click', { origem });
+  // Clique no WhatsApp = contato iniciado (lead) para a OpenAI
+  window.oaiq?.('measure', 'lead_created');
   if (GADS_ID && GADS_LABEL_WHATSAPP) {
     window.gtag?.('event', 'conversion', { send_to: `${GADS_ID}/${GADS_LABEL_WHATSAPP}` });
   }
