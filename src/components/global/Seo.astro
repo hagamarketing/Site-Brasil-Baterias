@@ -7,7 +7,7 @@ interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
-  /** Inclui os dados estruturados da loja (só na home). */
+  /** Força os dados estruturados da loja (por padrão entram em toda página indexável). */
   schema?: boolean;
   /** Dados estruturados extras da página (Service, Product...). */
   jsonLd?: object[];
@@ -37,5 +37,6 @@ const ogImage = new URL(image, site.url).href;
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
-{schema && <script type="application/ld+json" set:html={JSON.stringify(lojaSchema)} />}
+{/* A loja vai em todas as páginas indexáveis, para o provider/seller dos Service e Product apontarem para algo na própria página */}
+{(schema || !noindex) && <script type="application/ld+json" set:html={JSON.stringify(lojaSchema)} />}
 {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
